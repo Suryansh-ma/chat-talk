@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Chat Talk - Auth Test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+<style>
+body{
+ background:#020617;
+ color:white;
+ font-family:Arial;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ height:100vh;
+}
+.box{
+ width:320px;
+ background:#0f172a;
+ padding:20px;
+ border-radius:15px;
+ box-shadow:0 0 20px #000;
+}
+input,button{
+ width:100%;
+ padding:12px;
+ margin:8px 0;
+ border-radius:10px;
+ border:1px solid #334155;
+ background:#020617;
+ color:white;
+}
+button{
+ cursor:pointer;
+ transition:.3s;
+}
+button:hover{
+ transform:scale(1.05);
+ background:#2563eb;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Chat Talk</h2>
+
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="signup()">Sign Up</button>
+<button onclick="login()">Login</button>
+
+<p id="status"></p>
+</div>
+
+<script>
+/*  PASTE YOUR REAL FIREBASE CONFIG HERE */
+const firebaseConfig = {
+  apiKey: "PASTE_HERE",
+  authDomain: "PASTE_HERE",
+  projectId: "PASTE_HERE",
+  appId: "PASTE_HERE"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+function signup(){
+ auth.createUserWithEmailAndPassword(email.value, password.value)
+ .then(u=>{
+  status.innerText = "Signup Success  UID: " + u.user.uid;
+ })
+ .catch(e=>{
+  status.innerText = e.message;
+ })
+}
+
+function login(){
+ auth.signInWithEmailAndPassword(email.value, password.value)
+ .then(u=>{
+  status.innerText = "Login Success  UID: " + u.user.uid;
+ })
+ .catch(e=>{
+  status.innerText = e.message;
+ })
+}
+</script>
+
+</body>
+</html>
